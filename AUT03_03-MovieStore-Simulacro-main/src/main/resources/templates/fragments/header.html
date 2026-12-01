@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav th:fragment="header" class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">MovieStore</a>
+        <a class="navbar-brand" href="/movies">Peliculas</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0" sec:authorize="isAuthenticated()">
+                <li class="nav-item">
+                    <a class="nav-link" href="/movies">Películas</a>
+                </li>
+            </ul>
+            <div sec:authorize="!isAuthenticated()" style="margin-left:auto">
+                <a class="btn btn-secondary" href="/registration" role="button">Registro</a>
+                <a class="btn btn-outline-light" href="/login" role="button">Entrar</a>
+            </div>
+            <div sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="POST" id="logoutForm">
+                    <span class="text-light">Usuario: </span><span th:text="${#authentication.name}" class="text-light me-2"></span>
+                    <button class="btn btn-outline-light" type="submit">Salir</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</nav>
+
+</body>
+</html>
