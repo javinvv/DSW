@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyrule Catalog</title>
+  <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/header::header}"></div>
+
+<main>
+  <div class="container">
+    <h1>Juegos</h1>
+
+    <table class="table">
+      <thead>
+      <tr>
+        <th scope="col">Título</th>
+        <th scope="col">Categoría</th>
+        <th scope="col">Popularidad</th>
+        <th scope="col">Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="game: ${games}" >
+        <td th:text="${game.name}"></td>
+        <td th:text="${game.category.name}"></td>
+        <td th:text="${game.popularity}"></td>
+        <td>
+          <a class="btn-outline  theme-warning"
+             th:href="@{/games/{id}(id=${game.id})}">Detalles</a>
+          <a sec:authorize="hasAnyRole('EXPERT','ADMIN')"
+             class="btn-outline  theme-warning"
+             th:href="@{/games/edit/{id}(id=${game.id})}">Editar</a>
+          <a sec:authorize="hasAnyRole('EXPERT','ADMIN')"
+             class="btn-outline  theme-warning"
+             th:href="@{/games/NuevasEdiciones/{id}(id=${game.id})}">Nuevas Ediciones</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>

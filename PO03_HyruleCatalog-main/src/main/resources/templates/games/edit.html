@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hyrule Catalog</title>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/header::header}"></div>
+<main>
+    <div class="container mt-4">
+        <h2 class="display-5">Editar Juego</h2>
+
+        <form th:action="@{/games/{id}/edit(id=${game.id})}" th:object="${game}" method="post">
+            <input type="hidden" th:field="*{imageName}">
+            <div class="mb-3">
+                <label for="name" class="form-label mb-0">Nombre</label>
+                <input type="text" class="form-control form-control-sm w-25" id="name" th:field="*{name}"/>
+                <small class="fg-danger d-block" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Error en el nombre</small>
+            </div>
+            <div class="mb-3">
+                <label for="popularity" class="form-label mb-0">Popularidad</label>
+                <input type="number" class="form-control form-control-sm w-25 text-warning" id="popularity" th:field="*{popularity}"/>
+                <small class="fg-danger d-block" th:if="${#fields.hasErrors('popularity')}" th:errors="*{popularity}">Error en la popularidad</small>
+            </div>
+            <div class="mb-3 form-field">
+                <label for="category" class="form-label mb-0">Artista</label>
+                <select class="form-control w-25" id="category" th:field="*{category.id}">
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}">Categoría</option>
+                </select>
+                <small class="text-danger d-block" th:if="${#fields.hasErrors('category')}" th:errors="*{category}">Error en la categoría</small>
+            </div>
+
+            <button type="submit" class="btn-outline  theme-warning">Editar Juego</button>
+        </form>
+        <a class="btn btn-link theme-success mt-4"
+           th:href="@{/games}">
+            Volver al listado
+        </a>
+    </div>
+</main>
+
+</body>
+</html>

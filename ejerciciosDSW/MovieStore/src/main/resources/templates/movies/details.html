@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalles de la película</title>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/header::header}"></div>
+<main>
+    <div class="container">
+        <h1 th:text="${movie.title}"></h1>
+
+        <p>Categoría: <span th:text="${movie.category.name}"></span></p>
+        <p>Sinposis: <span th:text="${movie.synopsis}"></span></p>
+        <p>Precio: <span th:text="${movie.price}"></span></p>
+
+        <h3>Ventas Realizadas</h3>
+
+        <a th:href="@{/sales/create(movie=${movie.id})}"
+           th:classappend="${(movie.stock != 0) ? '' : 'disabled'}"
+           class="btn btn-success">
+            Realizar Venta
+        </a>
+
+        <ul>
+            <li th:each="sale: ${movie.sales}" class="p-2">
+                Comercial: <span th:text="${(sale.comercial == null) ? 'Anónimo' : sale.comercial}"></span> -
+                Unidades Vendidas: <span th:text="${sale.units}"></span> -
+                Ganancias: <span th:text="${sale.profit}"></span>
+            </li>
+        </ul>
+
+        <!--<h4>Ventas totales: </h4>-->
+
+        <a href="/movies" class="">Volver al listado</a>
+    </div>
+</main>
+</body>
+</html>

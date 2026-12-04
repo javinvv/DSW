@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="header" class="navbar navbar-expand-md navbar-dark bg-primary mb-3">
+ <div class="container">
+  <a class="navbar-brand" th:href="@{/}">Personajes</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menú">
+   <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="mainNav">
+   <ul class="navbar-nav me-auto" sec:authorize="isAuthenticated()">
+    <li class="nav-item"><a class="nav-link" th:href="@{/catalogo}">Catálogo</a></li>
+    <li class="nav-item"><a class="nav-link" th:href="@{/personajes}">Personajes</a></li>
+    <li class="nav-item" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/users}">Usuarios</a></li>
+    <!-- Premium: solo para BASIC, para pasar a MEDIUM -->
+    <li class="nav-item" sec:authorize="hasRole('BASIC')"><a class="nav-link" th:href="@{/premium}">⭐ Premium</a></li>
+   </ul>
+   <div class="ms-auto d-flex align-items-center">
+    <!-- Sin sesión -->
+    <th:block sec:authorize="!isAuthenticated()">
+     <a class="btn btn-secondary me-2" th:href="@{/registration}">Registro</a>
+     <a class="btn btn-outline-light" th:href="@{/login}">Entrar</a>
+    </th:block>
+    <!-- Con sesión -->
+    <th:block sec:authorize="isAuthenticated()">
+     <span class="navbar-text text-white me-3">Usuario: <span sec:authentication="name"></span></span>
+     <form th:action="@{/logout}" method="post" class="m-0">
+      <button type="submit" class="btn btn-outline-light">Salir</button>
+     </form>
+    </th:block>
+   </div>
+  </div>
+ </div>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</nav>
+</body>
+</html>

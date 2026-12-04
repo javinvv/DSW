@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Detalle del personaje</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/header::header}"></div>
+<main class="container">
+ <h1 th:text="${character.name}"></h1>
+ <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+ <p><strong>Alias:</strong> <span th:text="${character.alias}"></span></p>
+ <p><strong>Universo:</strong> <span th:text="${character.universe}"></span></p>
+ <p><strong>Categoría:</strong> <span th:text="${character.category != null ? character.category.name : 'Sin categoría'}"></span></p>
+ <p><strong>Descripción:</strong> <span th:text="${character.description}"></span></p>
+ <p><strong>Habilidades / poderes:</strong> <span th:text="${character.power}"></span></p>
+ <p><strong>Creado por:</strong> <span th:text="${character.owner != null ? character.owner.username : '-'}"></span></p>
+ <div class="d-flex flex-wrap gap-2 align-items-center">
+  <a class="btn btn-primary" th:href="@{/personajes}">Volver al listado</a>
+  <th:block th:if="${canModify}">
+   <a class="btn btn-outline-warning" th:href="@{/personajes/{id}/editar(id=${character.id})}">Editar</a>
+   <form class="d-inline" method="post" th:action="@{/personajes/{id}/eliminar(id=${character.id})}"
+         onsubmit="return confirm('¿Seguro que quieres borrar este personaje?');">
+    <button class="btn btn-outline-danger" type="submit">Borrar</button>
+   </form>
+  </th:block>
+ </div>
+</main>
+</body>
+</html>

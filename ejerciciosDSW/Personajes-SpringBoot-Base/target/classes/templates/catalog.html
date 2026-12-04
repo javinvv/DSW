@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Catálogo</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/header::header}"></div>
+<main class="container">
+ <h1>CATÁLOGO</h1>
+ <p class="text-muted" th:text="'Todos los personajes: ' + ${#lists.size(characters)}"></p>
+ <div th:if="${#lists.isEmpty(characters)}" class="alert alert-warning">Todavía no hay personajes en el catálogo.</div>
+ <div class="row g-3">
+  <div class="col-md-6 col-lg-4" th:each="character : ${characters}">
+   <div class="border rounded p-3 h-100">
+    <h5 th:text="${character.name}"></h5>
+    <h6 class="text-muted" th:text="${character.alias}"></h6>
+    <p class="mb-1"><strong>Universo:</strong> <span th:text="${character.universe}"></span></p>
+    <p class="mb-2"><strong>Categoría:</strong> <span th:text="${character.category != null ? character.category.name : 'Sin categoría'}"></span></p>
+    <p th:text="${character.description}"></p>
+    <a class="btn btn-outline-success" th:href="@{/personajes/{id}(id=${character.id})}">Detalles</a>
+   </div>
+  </div>
+ </div>
+</main>
+</body>
+</html>

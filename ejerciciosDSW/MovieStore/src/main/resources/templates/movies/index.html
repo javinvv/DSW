@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Películas</title>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/header::header}"></div>
+<main>
+    <div class="container">
+        <h1>Películas</h1>
+
+        <div sec:authorize="hasRole('ROLE_COMERCIAL')">
+
+            <table class="table">
+                <thead>
+                <tr>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Unidades</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="movie: ${movies}" >
+                    <td th:text="${movie.title}"></td>
+                    <td th:text="${movie.stock}"></td>
+                    <td th:text="${movie.price}"></td>
+                    <td>
+                        <a class="btn btn-outline-success" th:href="@{/movies/{id}(id=${movie.id})}">Detalles</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div sec:authorize="hasRole('ROLE_USER')">
+            <ul>
+                <li th:each="movie: ${movies}">
+                    Nombre: <span th:text="${movie.title}"></span> -
+                    Precio: <span th:text="${movie.price}"></span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</main>
+</body>
+</html>

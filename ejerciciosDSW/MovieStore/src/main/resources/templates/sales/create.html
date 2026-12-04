@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nueva venta</title>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/header::header}"></div>
+<main>
+    <div class="container">
+        <h1>Nueva Venta</h1>
+        <h4>Película: <span th:text="${movie.title}"></span></h4>
+
+        <div class="row">
+            <div class="col-6">
+                <form method="post"
+                      th:action="@{/sales/create(movie=${movie.id})}"
+                      th:object="${sale}">
+                    <div class="mb-3">
+                        <label class="form-label" for="units">Unidades vendidas</label>
+                        <input class="form-control" id="units" th:field="*{units}" type="number">
+                        <p class="text-danger" th:errors="*{units}"
+                           th:if="${#fields.hasErrors('units')}"></p>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Crear</button>
+                    <a class="btn btn-secondary" th:href="@{/movies/{id}(id=${movie.id})}">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

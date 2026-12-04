@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav th:fragment="header" class="navbar md:navbar-expand bg-success bg-gradient" data-bs-theme="dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">Hyrule Catalog</a>
+        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+        <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+            <div class="drawer-header">
+                <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+            </div>
+            <div class="drawer-body mb-2 md:mb-0">
+                <ul class="nav navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/games">Games</a>
+                    </li>
+                </ul>
+                <div sec:authorize="!isAuthenticated()" style="margin-left:auto">
+                    <a class="btn-solid btn-styled theme-warning" href="/login" role="button">Entrar</a>
+                </div>
+                <div sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="POST" id="logoutForm">
+                        <span class="fg-light">Usuario: </span><span th:text="${#authentication.name}" class="text-light me-2"></span>
+                        <button class="btn-solid btn-styled theme-warning" type="submit">Salir</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+    </div>
+</nav>
+
+</body>
+</html>

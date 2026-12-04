@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Personajes</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/header::header}"></div>
+<main class="container">
+ <div class="d-flex justify-content-between align-items-center">
+  <h1>PERSONAJES</h1>
+  <a sec:authorize="hasAnyRole('MEDIUM','ADMIN')" class="btn btn-primary" th:href="@{/personajes/nuevo}">Añadir Nuevo Personaje</a>
+ </div>
+ <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+ <div sec:authorize="hasRole('BASIC')" class="alert alert-info">
+  Tienes el perfil Basic: puedes ver personajes. <a th:href="@{/premium}">Hazte Premium</a> para crear los tuyos.
+ </div>
+
+ <form class="mb-3" method="get" th:action="@{/personajes}">
+  <div class="row g-2 align-items-end">
+   <div class="col-md-5">
+    <label class="form-label" for="q">Buscar personaje</label>
+    <input class="form-control" id="q" name="q" type="search" placeholder="Nombre, alias, universo o descripción" th:value="${q}">
+   </div>
+   <div class="col-md-3">
+    <label class="form-label" for="categoryId">Categoría</label>
+    <select class="form-select" id="categoryId" name="categoryId">
+     <option value="">Todas las categorías</option>
+     <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}" th:selected="${selectedCategory != null and selectedCategory == category.id}"></option>
+    </select>
+   </div>
+   <div class="col-md-2">
+    <label class="form-label" for="sort">Ordenar</label>
+    <select class="form-select" id="sort" name="sort">
+     <option value="name" th:selected="${sort == 'name'}">A-Z</option>
+     <option value="nameDesc" th:selected="${sort == 'nameDesc'}">Z-A</option>
+    </select>
+   </div>
+   <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit">Buscar</button></div>
+  </div>
+  <div class="mt-2"><a th:href="@{/personajes}">Limpiar búsqueda y filtros</a></div>
+ </form>
+
+ <div th:if="${#lists.isEmpty(characters)}" class="alert alert-warning">No se han encontrado personajes con esos criterios.</div>
+ <table class="table table-hover align-middle" th:unless="${#lists.isEmpty(characters)}">
+  <thead>
+   <tr><th>Nombre</th><th>Alias</th><th>Universo</th><th>Categoría</th><th>Creado por</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+   <tr th:each="character : ${characters}">
+    <td th:text="${character.name}"></td>
+    <td th:text="${character.alias}"></td>
+    <td th:text="${character.universe}"></td>
+    <td th:text="${character.category != null ? character.category.name : 'Sin categoría'}"></td>
+    <td th:text="${character.owner != null ? character.owner.username : '-'}"></td>
+    <td>
+     <a class="btn btn-outline-success" th:href="@{/personajes/{id}(id=${character.id})}">Detalles</a>
+     <th:block th:if="${#sets.contains(editableIds, character.id)}">
+      <a class="btn btn-outline-warning" th:href="@{/personajes/{id}/editar(id=${character.id})}">Editar</a>
+      <form class="d-inline" method="post" th:action="@{/personajes/{id}/eliminar(id=${character.id})}"
+            onsubmit="return confirm('¿Seguro que quieres borrar este personaje?');">
+       <button class="btn btn-outline-danger" type="submit">Borrar</button>
+      </form>
+     </th:block>
+    </td>
+   </tr>
+  </tbody>
+ </table>
+</main>
+</body>
+</html>

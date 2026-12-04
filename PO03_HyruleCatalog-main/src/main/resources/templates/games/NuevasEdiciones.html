@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NuevasEdiciones</title>
+</head>
+<body>
+<div th:replace="~{fragments/header::header}"></div>
+<main>
+  <div class="container">
+    <h1>Nueva Edicion</h1>
+    <h4>Titulo: <span th:text="${game.username}"></span></h4>
+
+    <div class="row">
+      <div class="col-6">
+        <form method="post"
+              th:action="@{/games/NuevasEdiciones(game=${game.id})}"
+              th:object="${game}">
+          <div class="mb-3">
+            <label class="form-label" for="units">categoria</label>
+            <input class="form-control" id="units" th:field="*{units}" type="number">
+            <p class="text-danger" th:errors="*{units}"
+               th:if="${#fields.hasErrors('units')}"></p>
+          </div>
+          <button class="btn btn-primary" type="submit">Crear</button>
+          <a class="btn btn-secondary" th:href="@{/games/{id}(id=${game.id})}">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
